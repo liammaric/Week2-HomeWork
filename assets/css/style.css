@@ -1,0 +1,1088 @@
+:root {
+    /* Color Palette that follows WCAG 2.1 AA standards and applies 
+    color theory for choices */
+    --primary-color: #2c3e50;
+    /* Deep blue-gray - conveys trust and professionalism */
+    --primary-light: #34495e;
+    /* Lighter shade - for hover states and depth */
+    --secondary-color: #3498db;
+    /* Vibrant blue - draws attention to important actions */
+    --secondary-light: #5dade2;
+    /* Lighter shade - for hover states and depth */
+    --text-dark: #2c3e50;
+    /* Deep blue-gray - for primary text */
+    --text-medium: #7f8c8d;
+    /* Gray - for secondary text */
+    --text-light: #bdc3c7;
+    /* Light gray - for disabled text */
+    --white: #ffffff;
+    /* Pure white - for backgrounds and containers */
+    --light-bg: #f8f9fa;
+    /* Very light gray - for section backgrounds */
+    --success-color: #27ae60;
+    /* Green - for success messages */
+    --warning-color: #f39c12;
+    /* Orange - for warning messages */
+    --danger-color: #e74c3c;
+    /* Red - for error messages */
+    /* Font Sizes that use modular scale theory
+    and rem units to scale all the text sizes relative to one another */
+    --font-size-small: 0.875rem;
+    /* 14px - captions, fine print, metadata */
+    --font-size-base: 1rem;
+    /* 16px - body text, optimal reading size */
+    --font-size-medium: 1.125rem;
+    /* 18px - emphasized body text, lead paragraphs */
+    --font-size-large: 1.25rem;
+    /* 20px - section headings, important titles */
+    --font-size-xl: 1.5rem;
+    /* 24px - subsection headings, prominent text */
+    --font-size-xxl: 2rem;
+    /* 32px - section headings, page titles */
+    --font-size-xxxl: 3rem;
+    /* 48px - hero titles, major headings */
+    /* Spacing Scale using a 8 point grid system  which is based on 8 px multiples or 0.5rem increments.
+    This creates a consistent rhythm and alignment throughout the layout and is common most UI frameworks */
+    --spacing-xs: 0.5rem;
+    /* 8px - button padding, small gaps, tight layouts */
+    --spacing-sm: 1rem;
+    /* 16px - component padding, related item spacing */
+    --spacing-md: 1.5rem;
+    /* 24px - paragraph spacing, moderate gaps */
+    --spacing-lg: 2rem;
+    /* 32px - section internal spacing, component gaps */
+    --spacing-xl: 3rem;
+    /* 48px - major spacing, section separation */
+    --spacing-xxl: 4rem;
+    /* 64px - page-level spacing, hero sections */
+    /*layout and border radius for rounded corners and consistent sizing */
+    --max-width: 1200px;
+    /* Maximum content width for large screens */
+    --border-radius: 8px;
+    /* Standard border radius for buttons and containers */
+    --box-shadow: 0 4px 6px #00000029;
+    /* Subtle shadow for depth */
+    /* Animation Durations for transitions and keyframe animations */
+    --transition-fast: 0.2s ease;
+    /* Quick transitions for hover effects */
+    --transition-medium: 0.4s ease;
+    /* Standard transitions for most interactions */
+    --transition-slow: 0.6s ease;
+    /* Slower transitions for emphasis */
+}
+
+/* 
+  ELEMENT SELECTOR: Targets the <body> element
+  The body styles affect the entire visible page
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: var(--font-size-base);
+    /* Base font size for the entire document */
+    line-height: 1.6;
+    color: var(--text-dark);
+    display: flex; 
+    /* creates a flex container for layout */
+    flex-direction: column;
+    min-height: 100vh;
+    /* ensures the body fills the viewport height */
+    background-color: var(--white);
+}      
+
+.main-content {
+    flex: 1;
+    /* allows main content to grow and fill available space */
+}
+
+.container {
+    max-width: var(--max-width);
+    /* limits content width for readability 1200px*/
+    margin: 0 auto;
+    /* centers the container horizontally */
+    padding: 0 var(--spacing-md);
+    /* horizontal padding for content spacing */
+}
+
+section {
+    padding: var(--spacing-xxl) 0; 
+    /* vertical padding for section separation 64px */
+
+}
+
+/* Main page title style (my name in the header) */
+h1 {
+    font-size: var(--font-size-xxxl);
+    /* 40px - section headings, page titles */
+    font-weight: 600;
+    /* semi-bold for emphasis */
+    line-height: 1.3;
+    /* tighter line height for headings */
+   
+}
+
+/* Section heading styles (About, Projects, Content */
+h2 {
+    font-size: var(--font-size-xxl);
+    /* 32px - section headings, prominent text */
+    font-weight: 600;
+    /*semi-bold for subheadings */
+    line-height: 1.4;
+    /* comfortable line height */
+    margin-bottom: var(--spacing-lg);
+    /* spacing below headings */
+}   
+/* Subsection heading styles (Project titles) */
+h3{
+    font-size: var(--font-size-xl);
+    /* 24px - subsection headings */
+    font-weight: 600;
+    /* semi-bold for emphasis */
+    line-height: 1.4;
+    /* comfortable line height */
+    margin-bottom: var(--spacing-md);
+    /* spacing below headings */
+}
+
+/* Paragraph text styles */
+p{
+    margin-bottom: var(--spacing-md);
+    /* spacing below paragraphs */
+
+}
+
+/* Main header styles */
+.main-header {
+    background-color: var(--primary-color);
+    /* deep blue-gray background */
+    color: var(--white);
+    /* white text color */
+    padding: var(--spacing-md) 0;
+    /* vertical padding for header */
+    position: sticky;
+    /* makes header stick to top on scroll */
+    top: 0;
+    /* sticks to the top of the viewport */
+    z-index: 1000;
+    /* ensures header is above other content */
+    display: flex;
+    /* flex container for layout */
+    justify-content: space-between;
+    /* space between logo and nav */
+    align-items: center;
+    /* vertically center items */
+    box-shadow: var(--box-shadow);
+    /* subtle shadow for depth */
+}
+
+/*Logo Name Styles */
+
+.logo{
+    color: var(--white);
+    /* white text color */
+    font-weight: 700;
+    /* bold for emphasis */
+    text-decoration: none;
+    /* removes underline from link if present */
+}
+
+.nav-list  {
+    display: flex;
+    /* flex container for horizontal layout */
+    gap: var(--spacing-lg);
+    /* spacing between nav links */
+}
+
+/* 
+  NAVIGATION List: Contains our navigation links
+  which converts flexbox for horizontal layout
+*/
+.nav-link {
+    color: var(--white);
+    /* white text color */
+    font-weight: 500;
+    /* medium weight for readability */
+    padding: var(--spacing-xs) var(--spacing-sm);
+    /* padding for clickable area */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+    transition: var(--transition-medium);
+    /* medium transition for hover effects */
+}
+
+/* Navigation link hover effect */
+.nav-link:hover {
+    background-color: var(--primary-light);
+    /* lighter blue-gray on hover */
+    color: var(--white);
+    /* ensure text remains white */
+    transform: translateY(-2px);
+    /* subtle lift effect */
+}
+
+/* Hero Section Styles for Full Screen impact */
+
+.hero {
+    background: linear-gradient(135deg,  rgba(44, 62, 80, 0.85), 
+      rgba(52, 152, 219, 0.85)), 
+    url('../images/GeologicAI-Trailer-250210.webp');
+    /* gradient background for visual interest and creates it at a diagonal */
+    background-size: cover;
+    /* ensures background image covers entire hero area */
+    background-position: center;
+    /* centers the background image */
+    background-attachment: fixed;
+    /*subtle parallax effect on scroll */
+    color: var(--white);
+    /* white text color on a dark background */
+    text-align: center;
+    /* center-align text */
+    padding: var(--spacing-xxl) 0;
+    /* vertical padding for hero section */
+    min-height: 60vh;
+    /* ensures hero section takes up at least 60% of viewport height */
+    display: flex;
+    /* flex container for centering content */
+    align-items: center;
+    /* vertically center content */
+    justify-content: center;
+    /* horizontally center content */
+}
+
+/* Hero Content Wrapper */
+.hero-content {
+    max-width: 800px;
+    /* limits width for readability */
+    margin: 0 auto;
+    /* centers content horizontally */
+    padding: 0 var(--spacing-sm);
+    /* side padding for small screens */
+}
+
+/* Hero Title Styles - professional headline */
+.hero-tile {
+    font-size: var(--font-size-xxxl);
+    /* 48px - hero titles, major headings */
+    font-weight: 700;
+    /* bold for emphasis */
+    margin-bottom: var(--spacing-md);
+    /* spacing below titles */
+    animation: fadeInUp 1s ease-in-out;
+    /* fade-in animation on load */
+}
+
+/* Hero Description Styles */
+.hero-description {
+    font-size: var(--font-size-large);
+    /* Larger than body text for emphasis */
+    font-weight: 300;
+    /* light weight for contrast */
+    margin-bottom: var(--spacing-xl);
+    /* spacing below description */
+    opacity: 0.9;
+    /* slightly reduced opacity for hierarchy */
+    animation: fadeInUp 1s ease-out 0.3s both;
+    /* fade-in animation with delay */
+}
+
+/* Call-to-Action Button Styles */
+.cta-button {
+    display: inline-block;
+    /* allows padding and margin */;
+    background-color: var(--secondary-color);
+    /* Bright blue background stands out */
+    color: var(--white);
+    /* white text color */
+    padding: var(--spacing-md) var(--spacing-xl);
+    /* padding for clickable area */
+    border-radius: var(--border-radius); 
+    /* rounded corners */
+    font-weight: 600;
+    /* semi-bold for emphasis */
+    font-size: var(--font-size-medium);
+    /* medium font size */
+    text-decoration: none;
+    /* removes underline from link if present */
+    transition: var(--transition-medium);
+    /* smooth transition for hover effects */
+    animation: fadeInUp 1s ease-out 0.6s both;
+    /* fade-in animation with delay */
+}
+
+/* Cta Button Hover Effect */
+.cta-button:hover {
+    background-color: var(--secondary-light);
+    /* lighter blue on hover */
+    transform: translateY(-3px);
+    /* subtle lift effect */
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+    /* pronounced shadow on hover */
+}
+
+.about {
+    background-color: var(--light-bg);
+    /* light background for contrast */
+}
+
+/* Section Title Styles to be consistent throughout the site */
+.section-title{
+    text-align: center;
+}
+
+/* Decorative underline for section titles */
+
+.section-title::after {
+    content: '';
+    /* empty content for the pseudo-element */
+    display: block;
+    /* makes the pseudo-element a block-level element */
+    width: 60px;
+    /* width of the underline */
+    height: 3px;
+    background-color: var(--secondary-color);
+    /* blue accent color for the underline */
+    margin: var(--spacing-sm) auto 0;
+    /* centers the underline below the title */
+    border-radius: 2px;
+    /* slight rounding on the underline */
+}
+
+
+/* About content layout - three-column professional summary */
+.about-content {
+    display: flex;
+    /* flex container for layout */
+    gap: var(--spacing-xl);
+    /* spacing between columns  (text photo, and skills) */
+    align-items: flex-start;
+    /* align items to the top */   
+}
+
+/* About text column */
+.about-text {
+    flex: 2;
+    /* takes up twice the space of other columns */
+}
+
+.about-image {
+    flex: 1;
+    /* takes up less space than text column */
+    text-align: center;
+    /* centers the image and caption */
+    justify-content: center;
+    /* centers the image and caption */
+    align-items: flex-start;
+    /* aligns items to the top */
+}
+
+.professional-photo {
+    display: inline-block;
+    width: 100%;
+    /* full width of its container */
+    max-width: 300px;
+    /* prevents it from getting too large */
+    height: auto;
+    /* maintains aspect ratio */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+    box-shadow: var(--box-shadow);
+    /* subtle shadow for depth */
+    transition : var(--transition-medium);
+    /* smooth transition for hover effects */
+    object-fit: cover;
+    /* ensures the image covers the container */
+}
+
+/* Photo hover effect */
+.professional-photo:hover {
+    transform: translateY(-3px);
+    /* subtle lift effect */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    /* pronounced shadow on hover */
+}
+
+/* Skills Section Styles */
+.skills {
+    flex: 1;
+    /* takes up less space than text column */
+    background-color: var(--white);
+    /* white background for contrast */
+    padding: var(--spacing-lg);
+    /* padding inside the skills box */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+    box-shadow: var(--box-shadow);
+    /* subtle shadow for depth */
+}
+
+/* Skills Title Styles */
+.skills-title {
+    color: var(--primary-color);
+    /* primary color for emphasis */
+    margin-bottom: var(--spacing-md);
+    /* spacing below title */
+    text-align: center;
+    /* center-align title text */
+}
+
+/* Individual Skill Item Styles */
+.skill-item {
+    padding: var(--spacing-xs) 0;
+    /* vertical padding for spacing */
+    border-bottom: 1px solid var(--text-light);
+    /* subtle separator between skills */
+    color: var(--text-medium);
+    /* medium text color for hierarchy */
+    font-size: var(--font-size-small);
+    /* smaller font size for skills */
+}
+
+.skill-item:last-child {
+    border-bottom: none;
+    /* removes border from last item */
+}
+
+.work-showcase {
+    background: var(--background-color);
+    /* background color for the work showcase section */
+    padding:var(--spacing-xl) 0;
+    /* vertical padding for separation */
+    position: relative;
+    /* establishes a positioning context for absolutely positioned children */
+}
+
+.work-showcase-grid {
+    display: grid;
+    /* creates a grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    /* responsive columns that fit as many 270px cards as possible */
+    gap: var(--spacing-sm);
+    /* spacing between grid items */
+    margin-top: var(--spacing-xl);
+    /* spacing above the grid */
+}
+
+.work-image{
+    position: relative;
+    /* establishes a positioning context for overlay */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+    overflow: hidden;
+    /* ensures overlay doesn't spill out */
+    box-shadow: var(--box-shadow);
+    /* subtle shadow for depth */
+    transition: var(--transition-medium);
+    /* smooth transition for hover effects */
+}
+
+.work-image:hover {
+    transform: translateY(-3px);
+    /* subtle lift effect */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    /* pronounced shadow on hover */
+}
+
+.work-image img {
+    width: 100%;
+    /* full width of container */
+    height: 400px;
+    /* fixed height */
+    object-fit: cover;
+    /* ensures the image covers the container */
+    display: block;
+    /* removes bottom whitespace */
+}
+
+.work-image-overlay {
+    position: absolute;
+    /* positions overlay over the image */
+    bottom: 0;
+    /* anchors to the bottom */
+    left: 0;
+    /* anchors to the left */
+    right: 0;
+    /* anchors to the right */
+    background: linear-gradient(
+    rgb(0, 0, 0));
+    /* dark overlay for image */
+    color: var(--white);
+    /* white text color */
+    padding: var(--spacing-md);
+    /* padding inside overlay */
+    transform: translateY(100%);
+    /* moves overlay out of view */
+    transition: var(--transition-medium);
+    /* smooth transition for hover effects */
+}
+
+.work-image:hover .work-image-overlay {
+    transform: translateY(0);
+    /* brings overlay into view on hover */
+}
+.work-image-title {
+    font-size: 1.1rem;
+    /* medium font size for titles */
+    font-weight: 600;
+    /* font weight for titles */
+    margin-bottom: var(--spacing-xs);
+    /* spacing below title */
+}
+
+.work-image-description {
+    font-size: 0.85rem;
+    /* smaller font size for descriptions */
+    opacity: 0.9;
+    /* light text color for descriptions */
+}
+
+.achievement {
+    background: var(--white);
+    /* light background for achievements section */
+    padding: var(--spacing-xxl) 0;
+    /* vertical padding for separation */
+}
+
+.achievement-grid {
+    display: grid;
+    /* creates a grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* responsive columns that fit as many 250px cards as possible */
+    gap: var(--spacing-xl);
+    /* spacing between grid items */
+    margin-top: var(--spacing-xl);
+    /* spacing above the grid */
+}
+
+.achievement-card {
+    background: linear-gradient(135deg, var(--background-color), var(--light-gray));
+    /* gradient background for visual interest */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+    padding: var(--spacing-xl);
+    /* padding inside the card */
+    box-shadow: var(--box-shadow);
+    /* subtle shadow for depth */
+    transition: var(--transition-medium);
+    /* smooth transition for hover effects */
+    display: flex;
+    /* flex container for layout */
+    align-items: flex-start;
+    /* aligns items to the top */
+    gap: var(--spacing-lg);
+    /* spacing between icon and text */
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+    /* subtle lift effect */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    /* pronounced shadow on hover */
+}
+
+.achievement-icon {
+    font-size: 3rem;
+    /* large icon size */
+    line-height: 1;
+    /* tight line height */
+    flex-shrink: 0;
+    /* prevents icon from shrinking */
+}
+
+.achievement-content {
+    flex: 1;
+    /* allows content to take remaining space */
+}
+
+.achievement-title {
+    font-size: 1.4rem;
+    /* large font size for titles */
+    font-weight: 700;
+    /* semi-bold for emphasis */
+    color: var(--primary-color);
+    /* primary color for titles */
+    margin-bottom: var(--spacing-sm);
+    /* spacing below title */
+    line-height: 1.3;
+    /* tighter line height */
+}
+
+.achievement-description {
+    color: var(--txt-color);
+    /* base font size for descriptions */
+    margin-bottom: var(--spacing-md);
+    /* spacing below description */
+    line-height: 1.6;
+    /* comfortable line height */
+}
+
+.achievement-link {
+    display: inline-flex;
+    /* allows padding and margin */
+    align-items: center;
+    /* vertically centers link content */
+    color: var(--secondary-color);
+    /* blue text color for links */
+    text-decoration: none;
+    /* removes underline from link if present */
+    font-weight: 600;
+    /* semi-bold for emphasis */
+    font-size: 0.95rem;
+    /* medium font size for links */
+    transition: var(--transition-fast);
+    /* fast transition for hover effects */
+}
+
+.projects-grid {
+    display: grid;
+    /* creates a grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    /* responsive columns that fit as many 300px cards as possible */
+    gap: var(--spacing-lg);
+    /* spacing between grid items */
+    margin-top: var(--spacing-xl);
+    /* spacing above the grid */
+}
+
+.project-card {
+    background-color: var(--background-color);
+    /* light background for project cards */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+    box-shadow: var(--box-shadow);
+    /* subtle shadow for depth */
+    overflow: hidden;
+    /* ensures content doesn't spill out */
+    transition: var(--transition-medium);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    /* subtle lift effect */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    /* pronounced shadow on hover */
+}
+
+.project-image {
+    width: 100%;
+    /* full width of container */
+    height: 200px;
+    /* fixed height */
+    overflow: hidden;
+    /* ensures content doesn't spill out */
+}
+
+.project-img img {
+    transform: scale(1.05);
+    /* initial scale */
+}
+
+.project-info {
+    padding: var(--spacing-lg);
+    /* padding inside project info */
+}
+
+.project-title {
+    color: var(--primary-color);
+    /* primary color for titles */
+    margin-bottom: var(--spacing-sm);
+    /* spacing below title */
+    font-weight: 600;
+    /* semi-bold for emphasis */
+}
+
+.project-description {
+    color: var(--text-medium);
+    /* medium text color for descriptions */
+    font-size: var(--font-size-small);
+    /* smaller font size for descriptions */
+    margin-bottom: var(--spacing-md);
+    /* spacing below description */
+    line-height: 1.5;
+    /* comfortable line height */
+}
+
+.project-links {
+    display: flex;
+    /* flex container for layout */
+    gap: var(--spacing-md);
+    /* spacing between links */
+}
+
+.project-link {
+    display: inline-block;
+    /* allows padding and margin */
+    padding: var(--spacing-sm) var(--spacing-md);
+    /* padding for clickable area */
+    background-color: var(--primary-color);
+    /* deep blue-gray background */
+    color: var(--white);
+    /* white text color */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+    font-size: var(--font-size-small);
+    /* smaller font size for links */
+    text-decoration: none;
+    /* removes underline from link if present */
+    transition: var(--transition-fast);
+    /* fast transition for hover effects */
+}
+
+.project-link:hover {
+    background-color: var(--primary-light);
+    /* lighter blue-gray on hover */
+    transform: translateY(-2px);
+    /* subtle lift effect */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    /* pronounced shadow on hover */
+}
+
+
+.contact-content {
+    display: flex;
+    /* flex container for layout */
+    gap: var(--spacing-xl);
+    /* spacing between columns */
+    align-items: flex-start;
+    /* aligns items to the top */
+}
+
+.contact-info {
+    flex: 1;
+    /* takes up less space than form column */
+}
+
+.contact-form {
+    flex: 1;
+    /* takes up less space than info column */
+    background-color: var(--light-bg);
+    /* light background for contrast */
+    padding: var(--spacing-lg);
+    /* padding inside the form */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+}
+
+.contact-title, .form-title {
+    color: var(--primary-color);
+    /* primary color for emphasis */
+    margin-bottom: var(--spacing-md);
+    /* spacing below title */
+}
+
+.contact-description { 
+    color: var(--text-medium);
+    /* medium text color for descriptions */
+    margin-bottom: var(--spacing-xl);
+    /* spacing below description */
+    line-height: 1.6;
+    /* comfortable line height */
+}
+
+.contact-item {
+    margin-bottom: var(--spacing-md);
+    /* spacing below each contact item */
+    color: var(--text-medium);
+    /* medium text color for contact items */
+}
+
+.contact-item a {
+    color: var(--secondary-color);
+    /* blue text color for links */
+    text-decoration: none;
+    /* removes underline from link if present */
+    transition: var(--transition-fast);
+    /* fast transition for hover effects */
+}
+
+.contact-item a:hover {
+    color: var(--secondary-light);
+    /* lighter blue on hover */
+    text-decoration: underline;
+    /* underline on hover */
+}
+
+.form-group { 
+    margin-bottom: var(--spacing-md);
+    /* spacing below each form group */
+}
+
+.form-label {
+    display: block;
+    /*full width for labels */
+    margin-bottom: var(--spacing-xs);
+    /* spacing below label */
+    color: var(--text-dark);
+    /* dark text color for labels */
+    font-weight: 500;
+    /* medium weight for readability */
+    font-size: var(--font-size-small);
+    /* small font size for labels */
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    /* full width of container */
+    padding: var(--spacing-sm);
+    /* padding inside inputs */
+    border: 2px solid var(--text-light);
+    /* light border color */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+    font-size: var(--font-size-base);
+    /* base font size */
+    transition: var(--transition-fast);
+    /* fast transition for focus effects */
+}
+
+.form-input:focus, 
+.form-textarea:focus {
+    outline: none;
+    /* removes default outline */
+    border-color: var(--secondary-color);
+    /* blue border on focus */
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    /* subtle shadow on focus */
+}
+
+.form-button {
+    background-color: var(--secondary-color);
+    /* bright blue background */
+    color: var(--white);
+    /* white text color */
+    padding: var(--spacing-sm) var(--spacing-lg);
+    /* padding for clickable area */
+    border: none;
+    /* removes default border */
+    border-radius: var(--border-radius);
+    /* rounded corners */
+    font-size: var(--font-size-base);
+    /* base font size */
+    font-weight: 600;
+    /* semi-bold for emphasis */
+    cursor: pointer;
+    /* pointer cursor on hover */
+    transition: var(--transition-medium);
+    /* smooth transition for hover effects */
+    width: 100%;
+}
+
+.form-button:hover {
+    background-color: var(--secondary-light);
+    /* lighter blue on hover */
+    transform: translateY(-2px);
+    /* subtle lift effect */
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+    /* pronounced shadow on hover */
+}
+
+.main-footer {
+    background-color: var(--primary-color);
+    /* deep blue-gray background */
+    color: var(--white);
+    /* white text color */
+    justify-content: space-between;
+    /* space between footer sections */
+    padding: var(--spacing-lg) 0;
+    /* vertical padding for footer */
+    text-align: center;
+    /* center text alignment */
+    margin-top: auto;
+    /* pushes footer to bottom if content is short */
+}
+
+
+.main-footer .container {
+    display: flex;
+    /* flex container for layout */
+    justify-content: space-between;
+    /* space between footer sections */
+    align-items: center;
+    /* vertically center items */
+    flex-wrap: wrap;
+    /* allows wrapping on small screens */
+    gap: var(--spacing-md);
+    /* spacing between items */
+}
+
+.footer-text {
+    color: var(--text-light);
+    /* light text color for footer */
+    font-size: var(--font-size-small);
+    /* small font size for footer */
+}
+
+.social-list {
+    display: flex;
+    /* flex container for horizontal layout */
+    gap: var(--spacing-md);
+    /* spacing between social links */
+}
+
+.social-link {
+    color: var(--text-light);
+    /* light text color for social links */
+    font-size: var(--font-size-small);
+    /* small font size for social links */
+    text-decoration: none;
+    /* removes underline from link if present */
+    transition: var(--transition-fast);
+    /* fast transition for hover effects */
+}
+
+.social-link:hover {
+    color: var(--white);
+    /* white text color on hover */
+}
+
+/* Media Queries for Responsive Design */
+
+/* Fade In Up Animation Keyframes */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adjustments for tablets and larger screens */
+@media screen and (min-width: 768px) {
+    .hero-title {
+        font-size: 3rem;
+        /* larger font size for tablets */
+    }
+
+    .hero-description {
+        font-size: var(--font-size-xl);
+        /* larger description font for tablets */
+    }
+
+    .nav-list {
+        gap: var(--spacing-xl);
+        /* increased spacing between nav links */
+    }
+
+    .main-header {
+        padding: var(--spacing-lg) var(--spacing-md);
+        /* increased vertical padding for header */
+    }
+}
+
+
+@media screen and (min-width: 1024px) {
+    .hero-tile {
+        font-size: 3.5rem;
+        /* larger font size for desktops */
+    }
+
+    .container {
+        padding: 0 var(--spacing-lg);
+        /* increased side padding for large screens */
+    }
+
+    section {
+        padding: var(--spacing-xxl) 0;
+        /* increased vertical padding for large screens */
+    }
+}
+
+/* Adjustments for mobile devices */
+@media screen and (max-width: 767px) {
+    .main-header {
+        flex-direction: column;
+        /* stacks logo and nav vertically */
+        gap: var(--spacing-md);
+        /* spacing between logo and nav */
+        text-align: center;
+        /* center-align text */
+    }
+
+    .nav-list {
+        flex-direction: column;
+        /* stacks nav links vertically */
+        gap: var(--spacing-md);
+        /* spacing between nav links */
+        text-align: center;
+        /* center-align text */
+    }
+    
+    .nav-link {
+        padding: var(--spacing-sm);
+        /* increased padding for touch targets */
+        display: block;
+        /* makes the entire area clickable */
+    }
+
+    .hero {
+        min-height: 50vh;
+        /* reduces hero height on mobile */
+        padding: var(--spacing-xl) 0;
+        /* reduced vertical padding */
+    }
+
+    .hero-title {
+        font-size: 2rem;
+        /* smaller font size for mobile */
+    }
+
+    .hero-description {
+        font-size: var(--font-size-base);
+        /* base font size for mobile */
+    }
+
+    .about-content {
+        flex-direction: column;
+        /* stacks about content vertically */
+        gap: var(--spacing-lg);
+        /* spacing between stacked items */
+    }
+
+    .contact-content {
+        flex-direction: column;
+        /* stacks contact content vertically */
+        gap: var(--spacing-lg);
+        /* spacing between stacked items */
+    }
+
+    .main-footer .container {
+        flex-direction: column;
+        /* stacks footer items vertically */
+        gap: var(--spacing-sm);
+        /* spacing between stacked items */
+        text-align: center;
+        /* center-align text */
+    } 
+}
+
+@media screen and (max-width: 480px) {
+    .hero-title {
+        font-size: 1.75rem;
+        /* further reduced font size for small mobiles */
+    }
+
+    h2 {
+        font-size: var(--font-size-xl);
+        /* smaller section headings for small mobiles */
+    }
+
+    .container {
+        padding: 0 var(--spacing-sm);
+        /* reduced side padding for small mobiles */
+    }
+
+    section {
+        padding: var(--spacing-xl) 0;
+        /* reduced vertical padding for small mobiles */
+    }
+
+    .cta-button {
+        padding: var(--spacing-sm) var(--spacing-lg);
+        /* reduced padding for small mobiles */
+        font-size: var(--font-size-base);
+        /* base font size for small mobiles */
+    }
+
+}

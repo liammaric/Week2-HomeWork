@@ -1,0 +1,69 @@
+/* Reset CSS to ensure consistent styling across browsers */
+/* universal selector to target all elements */
+* {
+    margin: 0;
+    /* sets margin to zero for all elements */
+    padding: 0;
+    /* sets padding to zero for all elements */
+    box-sizing: border-box;
+    /* ensures padding and borders are included in element's total width and height */    /* simplifies layout calculations and prevents overflow issues */   
+    /* simplifies layout calculations and prevents overflow issues */
+}
+
+/* html element - root element of the document */
+html {
+    height: 100%;
+    /* allows child elements to use percentage heights effectively */
+    scroll-behavior: smooth;
+    /* enables smooth scrolling for anchor links */
+}
+
+body {
+    min-height: 100%;
+    /* ensures body takes up at least the full viewport height */
+    line-height: 1;
+    /* resets line height for consistent text spacing */
+    font-family: sans-serif;
+    /* sets a clean, readable default font */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-size: 100%;
+    /* resets font size for all headings */
+    font-weight: normal;
+    /* resets font weight for all headings */
+}
+
+input, select, option, optgroup, textarea, button, 
+pre, code {
+    font-size: 100%;
+    /* resets font size for code elements */
+    font-family: inherit;
+    /* sets a monospace font for code elements */
+}
+
+ol, ul {
+    list-style: none;
+    /* removes default list styling (bullets/numbers) */
+}
+
+a{
+    text-decoration: none;
+    /* removes default underline from links */
+}
+
+img {
+    max-width: 100%;
+    /* ensures images do not exceed their container's width */
+    height: auto;
+    /* maintains aspect ratio of images */
+    display: block;
+    /* removes extra space below images */
+}
+
+table {
+    border-collapse: collapse;
+    /* removes spacing between table cells */
+    border-spacing: 0;
+    /* ensures consistent table styling */
+}
